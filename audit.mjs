@@ -85,7 +85,8 @@ for (const [k, turns] of [...groups].sort()) {
     for (const x of m.optimizationKinds ?? []) acted[x] = (acted[x] ?? 0) + 1;
     for (const [kind, rs] of Object.entries(m.strategyDeclines ?? {})) for (const [r, n] of Object.entries(rs)) stood[`${kind}: ${r}`] = (stood[`${kind}: ${r}`] ?? 0) + n;
     for (const s of m.optimizationSuppressed ?? []) if (s.kind !== 'first_appearance_shadow') stood[`${s.kind}: ${s.reason}`] = (stood[`${s.kind}: ${s.reason}`] ?? 0) + 1;
-    saved += m.estimatedTokensSaved ?? 0;
+    // `estimatedTokensSaved` is the name a gateway from before the rename serves (ANY-3399).
+    saved += m.tokensRemoved ?? m.estimatedTokensSaved ?? 0;
     for (const d of t.decisions ?? []) {
       if (d.kind !== 'mint_economics') continue;
       if (/declined/.test(d.summary ?? '')) {
